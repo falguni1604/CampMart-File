@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engineering Math Textbook | CampMart</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .product-detail-container {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+    
+    @media (max-width: 768px) {
+      .product-detail-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .gallery-viewer {
+      background: white;
+      border-radius: var(--border-radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      height: 500px;
+      position: relative;
+    }
+
+    .gallery-viewer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .info-panel {
+      padding-top: 1rem;
+    }
+
+    .info-header {
+      margin-bottom: 2rem;
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 2rem;
+    }
+
+    .info-badges {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .info-title {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--secondary-color);
+    }
+
+    .info-price {
+      font-size: 2.5rem;
+      font-family: var(--font-heading);
+      color: var(--primary-color);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .seller-card {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: white;
+      padding: 1rem;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 2rem;
+    }
+    
+    .seller-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--primary-color);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .seller-meta h4 {
+      margin-bottom: 0.25rem;
+      color: var(--secondary-color);
+    }
+
+    .seller-meta p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .action-group {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .action-group .btn {
+      flex: 1;
+      font-size: 1.1rem;
+      padding: 1.25rem;
+    }
+
+    .wishlist-btn-lrg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      border: 1px solid #E5E7EB;
+      color: var(--text-muted);
+      border-radius: var(--border-radius);
+      width: 60px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    
+    .wishlist-btn-lrg:hover, .wishlist-btn-lrg.active {
+      color: var(--danger-color);
+      border-color: var(--danger-color);
+      background-color: rgba(239, 68, 68, 0.05);
+    }
+
+    .detail-section h3 {
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+    .detail-section p {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    /* Breadcrumbs */
+    .breadcrumb {
+      margin-top: 1rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .breadcrumb a {
+      color: var(--primary-color);
+    }
+    .breadcrumb span {
+      margin: 0 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo"><i class="fa-solid fa-graduation-cap"></i> Camp<span>Mart</span></a>
+      
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="leaderboard.html">Leaderboard</a>
+      </div>
+      
+      <div class="nav-actions">
+        <button class="icon-btn" title="Wishlist"><i class="fa-regular fa-heart"></i></button>
+        <button class="icon-btn" title="Notifications"><i class="fa-regular fa-bell"></i></button>
+        <a href="login.html" class="icon-btn" title="Login"><i class="fa-regular fa-user"></i></a>
+        <a href="add-product.html" class="btn btn-accent"><i class="fa-solid fa-plus"></i> Sell / Rent</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> <span>/</span>
+      <a href="#">Books</a> <span>/</span>
+      Engineering Mathematics Textbook
+    </div>
+
+    <div class="product-detail-container">
+      <!-- Left: Image Gallery -->
+      <div class="gallery">
+        <div class="gallery-viewer">
+          <span class="badge badge-sell" style="position: absolute; top: 20px; left: 20px; font-size: 1rem; padding: 0.5rem 1rem;">For Sale</span>
+          <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&q=80&w=800" alt="Textbook">
+        </div>
+      </div>
+
+      <!-- Right: Product Info -->
+      <div class="info-panel">
+        <div class="info-header">
+          <div class="info-badges">
+            <span class="badge" style="background:#E5E7EB; color:#4B5563;">Condition: Good</span>
+            <span class="badge badge-trending"><i class="fa-solid fa-fire"></i> Trending</span>
+          </div>
+          <h1 class="info-title">Engineering Mathematics Textbook (8th Ed)</h1>
+          <div style="color: var(--warning-color); margin-bottom: 1rem;">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star-half-stroke"></i>
+            <span style="color: var(--text-muted);">(4.8 from 12 reviews)</span>
+          </div>
+          <div class="info-price">$25.00</div>
+          <p style="color: var(--text-muted);">Available for immediate pickup on campus.</p>
+        </div>
+
+        <div class="seller-card">
+          <div class="seller-avatar">
+            <i class="fa-solid fa-user"></i>
+          </div>
+          <div class="seller-meta">
+            <h4>alex_99 <i class="fa-solid fa-circle-check text-primary" title="Verified Student"></i></h4>
+            <p>Computer Science Dept. • Replies in ~15 mins</p>
+          </div>
+        </div>
+
+        <div class="action-group">
+          <button class="btn btn-primary"><i class="fa-solid fa-bag-shopping"></i> Purchase Now</button>
+          <button class="wishlist-btn-lrg" onclick="this.classList.toggle('active')"><i class="fa-solid fa-heart"></i></button>
+        </div>
+
+        <div class="detail-section">
+          <h3>Description</h3>
+          <p>This is the 8th Edition of Advanced Engineering Mathematics. It has a few highlights in chapter 3 and 4 but is otherwise in excellent condition. No torn pages, binding is perfectly intact.</p>
+          <p>Selling it because I changed my major. Pick up at the Student Union building or the Library. Cash or Venmo accepted.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | CampMart</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Full height layout without navigation (or minimal) */
+    body {
+      padding-top: 0;
+      height: 100vh;
+      display: flex;
+    }
+    
+    .split-layout {
+      display: flex;
+      width: 100%;
+    }
+
+    .image-pane {
+      flex: 1;
+      background: linear-gradient(135deg, rgba(30, 27, 75, 0.8) 0%, rgba(79, 70, 229, 0.9) 100%),
+                  url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&q=80&w=1200') center/cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4rem;
+      color: white;
+    }
+
+    .image-pane .logo {
+      color: white;
+      margin-bottom: 2rem;
+    }
+    
+    .image-pane h2 {
+      color: white;
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-pane {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+    }
+
+    .auth-container {
+      width: 100%;
+      max-width: 450px;
+      padding: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .image-pane {
+        display: none;
+      }
+      .form-pane {
+        width: 100%;
+      }
+    }
+
+    .auth-header {
+      margin-bottom: 2rem;
+    }
+
+    .auth-header h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .auth-header p {
+      color: var(--text-muted);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 1.5rem 0;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid #E5E7EB;
+    }
+
+    .divider span {
+      padding: 0 0.5rem;
+    }
+
+    .social-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem;
+      border: 1px solid #E5E7EB;
+      border-radius: var(--border-radius);
+      background: white;
+      font-family: var(--font-body);
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      margin-bottom: 1rem;
+    }
+
+    .social-btn:hover {
+      background: #F9FAFB;
+      border-color: #D1D5DB;
+    }
+    
+    .switch-auth {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .switch-auth a {
+      color: var(--primary-color);
+      font-weight: 600;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="split-layout">
+    
+    <div class="image-pane">
+      <div class="logo"><i class="fa-solid fa-graduation-cap"></i> Camp<span>Mart</span></div>
+      <h2>Join your peers.</h2>
+      <p style="font-size: 1.2rem; opacity: 0.9; max-width: 400px;">The most trusted platform for students to safely exchange goods, without leaving the campus bounds.</p>
+    </div>
+
+    <div class="form-pane">
+      <div class="auth-container">
+        
+        <div class="auth-header">
+          <h1>Welcome Back 👋</h1>
+          <p>Please enter your university details to sign in.</p>
+        </div>
+
+        <button class="social-btn">
+          <img src="https://img.icons8.com/color/24/000000/google-logo.png" alt="Google">
+          Sign in with University Google
+        </button>
+
+        <div class="divider"><span>OR CONTINUE WITH EMAIL</span></div>
+
+        <form action="dashboard.html" method="GET">
+          <div class="form-group">
+            <label class="form-label">University Email</label>
+            <input type="email" class="form-control" placeholder="name@university.edu" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" style="display: flex; justify-content: space-between;">
+              Password
+              <a href="#" style="font-size: 0.85rem; color: var(--primary-color);">Forgot Password?</a>
+            </label>
+            <input type="password" class="form-control" placeholder="••••••••" required>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; padding: 0.875rem;">
+            Sign In
+          </button>
+        </form>
+
+        <div class="switch-auth">
+          Don't have an account? <a href="#">Create one now</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
